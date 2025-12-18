@@ -1,0 +1,258 @@
+:root {
+  --font-serif: 'Playfair Display', serif;   
+  --font-sans:  'Manrope', sans-serif;       
+
+  --font-tech-head: 'Orbitron', sans-serif;  
+  --font-tech-ui:   'Rajdhani', sans-serif;  
+}
+
+.waypoint-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+
+.ui__hotspots {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  pointer-events: none; 
+}
+
+.marker {
+  position: relative;
+  width: 0;
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0; 
+}
+
+.marker__point {
+  position: absolute;
+  width: 36px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto; 
+  transition: transform 0.3s ease; 
+}
+
+.hotspot:hover .marker__point {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.marker__point__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marker__line {
+  position: absolute;
+  top: -30px; 
+  left: 0;
+  width: 60px; 
+  height: 1px;
+  background: #66FCF1;
+  opacity: 0.6;
+  
+  transform-origin: left center;
+  transform: rotate(-30deg);
+  
+  z-index: 1;
+  pointer-events: none;
+}
+
+.marker__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: linePulse 3s infinite;
+}
+
+@keyframes linePulse {
+  0% { transform: scaleX(0); transform-origin: left; opacity: 0; }
+  20% { transform: scaleX(1); transform-origin: left; opacity: 1; }
+  21% { transform: scaleX(1); transform-origin: right; }
+  40% { transform: scaleX(0); transform-origin: right; opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.marker__label {
+  position: absolute;
+  left: 52px; 
+  top: -60px;
+  
+  width: 147px;
+  height: 67px;
+  
+
+  transform: translate(0, -50%); 
+  
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+}
+
+.hotspot:hover .marker__label {
+  transform: translate(0, -50%) scale(1.1);
+}
+
+.marker__label__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marker__label__inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 10px; 
+}
+
+.marker__label__text {
+  font-family: var(--font-tech-ui);
+  font-size: 14px; 
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #66FCF1;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(102, 252, 241, 0.6);
+}
+
+.waypoint__title {
+  position: absolute;
+  bottom: 0; 
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: auto;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition: bottom 0.5s ease;
+  z-index: 15;
+}
+
+.waypoint__title__main__elements {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.waypoint__title__main__element {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.waypoint__title__main__element:first-child {
+  left: -15px;
+}
+
+.waypoint__title__main__element:nth-child(2) {
+  right: -15px;
+}
+
+.waypoint__title__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.waypoint__title__main__bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(102, 252, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.waypoint__title__main__text h3 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.waypoint__title__main__text span:first-child {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+
+.waypoint__title__main__text span:nth-child(2) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 2.2rem; 
+  color: #fff;
+  line-height: 1;
+}
+
+.waypoint__title__sub {
+  font-family: var(--font-tech-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: #66FCF1;
+  text-shadow: 0 0 5px rgba(102, 252, 241, 0.5);
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+.waypoint__title__symbol {
+  margin-top: 1rem;
+  font-family: var(--font-tech-head);
+  color: #66FCF1;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}

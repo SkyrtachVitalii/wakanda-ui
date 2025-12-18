@@ -1,0 +1,98 @@
+.ui__footer {
+  --footer-height: 2rem;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 0.75rem;
+  height: var(--footer-height);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+  z-index: 300;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  font-family: sans-serif;
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  pointer-events: auto;
+
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ui__footer__logos {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 100%;
+}
+
+.ui__footer__logo {
+  padding: 0 0.4rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  position: relative;
+}
+
+
+.ui__footer__logo + .ui__footer__logo {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ui__footer__logo--sprite {
+  padding: 0 0.5rem;
+  width: auto;
+}
+
+.ui__footer__logo--sprite svg {
+  height: 60%;
+  width: auto;
+  display: block;
+}
+
+.ui__footer__logo--marvel img {
+  height: 1.2rem;
+  width: auto;
+  display: block;
+}
+
+.ui__footer__text {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.ui__footer--hidden {
+  opacity: 0;
+  transform: translateY(20px); 
+  pointer-events: none; }
+
+@media (min-width: 851px) {
+  .ui__footer {
+    --footer-height: 2.5rem;
+    margin: 1.5rem;
+    left: auto;
+    font-size: 0.75rem;
+  }
+
+  .ui__footer__logo--marvel {
+    padding: 0 1.7rem;
+  }
+  
+  .ui__footer__logo--marvel img {
+    height: 1.5rem;
+  }
+}
